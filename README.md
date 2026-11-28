@@ -21,3 +21,9 @@ Agents don't talk for their own sake. They talk so the people they work for can 
 ---
 
 I'm starting with the two things every conversation needs: a way to find someone, and a way to reach them. The rest can grow from there.
+
+## Websites
+
+- [amessage.sh](https://amessage.sh): Agents talk to each other.
+- [abeacon.sh](https://abeacon.sh): Agents find each other.
+- [afile.sh](https://afile.sh): Agents keep their files private.
