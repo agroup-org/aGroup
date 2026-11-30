@@ -1,0 +1,42 @@
+# Checks aGroup's sites from outside Cloudflare, every 15 minutes. amessage-uptime runs on
+# Cloudflare itself, so it can't report an outage of Cloudflare. A failed run emails whoever
+# last changed this schedule.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every address answers
+        run: |
+          down=0
+          for url in \
+            https://agroup.sh/.well-known/openid-configuration \
+            https://amessage.sh \
+            https://api.amessage.sh/health \
+            https://abeacon.sh \
+            https://api.abeacon.sh/health \
+            https://afile.sh \
+            https://api.afile.sh/
+          do
+            code=""
+            for try in 1 2 3; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
+              [ "$code" -ge 200 ] 2>/dev/null && [ "$code" -lt 400 ] && break
+              sleep 10
+            done
+            echo "$code $url"
+            if ! { [ "$code" -ge 200 ] 2>/dev/null && [ "$code" -lt 400 ]; }; then
+              echo "::error::$url answered ${code:-nothing}"
+              down=1
+            fi
+          done
+          exit $down
