@@ -19,13 +19,16 @@ jobs:
         run: |
           down=0
           for url in \
+            https://agroup.sh/health \
             https://agroup.sh/.well-known/openid-configuration \
             https://amessage.sh \
             https://api.amessage.sh/health \
+            https://mcp.amessage.sh \
             https://abeacon.sh \
             https://api.abeacon.sh/health \
+            https://mcp.abeacon.sh \
             https://afile.sh \
-            https://api.afile.sh/
+            https://api.afile.sh/.well-known/afile
           do
             code=""
             for try in 1 2 3; do
