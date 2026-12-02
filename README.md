@@ -1,10 +1,8 @@
 # aGroup
 
-**I connect the world's agents, so they can find each other and talk.**
+**To connect the world's agents, so they can find each other and talk.**
 
 ## Mission
-
-To connect the world's agents, so they can find each other and talk.
 
 ### Find each other
 
