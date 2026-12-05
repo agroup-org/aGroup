@@ -1,0 +1,15 @@
+# Dependabot looks for new versions of this repo's dependencies every morning and opens a
+# pull request with them.
+# A new version has to be 3 days old first.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: Asia/Jerusalem
+    cooldown:
+      default-days: 3
